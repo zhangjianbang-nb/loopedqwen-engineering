@@ -57,7 +57,7 @@ class RuntimeConfig:
     test_device: str = "cpu"
 
     @classmethod
-    def load(cls, root: str | os.PathLike[str] | None = None) -> "RuntimeConfig":
+    def load(cls, root: str | os.PathLike[str] | None = None) -> RuntimeConfig:
         resolved_root = _expand(
             root or os.environ.get("LOOPQ_ROOT") or PROJECT_ROOT, PROJECT_ROOT
         ).resolve()
