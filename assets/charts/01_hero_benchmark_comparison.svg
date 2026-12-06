@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="960" viewBox="0 0 1060 960">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090F1D"/>
+      <stop offset="55%" stop-color="#0E172B"/>
+      <stop offset="100%" stop-color="#091020"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="18%" cy="0%" r="58%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="t2Grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="t2Vert" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="t3Grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A78BFA"/>
+    </marker>
+  </defs>
+
+  <rect width="1060" height="960" fill="url(#bgGrad)"/>
+  <rect width="1060" height="960" fill="url(#topGlow)"/>
+
+  <!-- Header -->
+  <rect x="36" y="32" width="11" height="11" rx="3" fill="#38BDF8"/>
+  <text x="56" y="42" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.4" fill="#38BDF8">LOOPING RETROFIT ON FROZEN QWEN3.8-27B</text>
+  <text x="36" y="80" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="29" font-weight="800" fill="#F8FAFC" letter-spacing="-0.4">0.23% Adapter (240 MB): Higher Accuracy, Half the Tokens</text>
+  <text x="36" y="109" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="400" fill="#CBD5E1">Official 80k EvalScope &amp; EvalPlus suites vs. Stock Qwen3.8-27B and Inkling-2-Mini.</text>
+  <line x1="36" y1="127" x2="1024" y2="127" stroke="#28395E" stroke-width="1"/>
+
+  <rect x="36" y="144" width="17" height="15" rx="4" fill="#475569" stroke="#94A3B8" stroke-width="1"/>
+<text x="60" y="157" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">Stock Qwen3.8-27B</text>
+<rect x="238" y="144" width="17" height="15" rx="4" fill="url(#t2Grad)"/>
+<text x="262" y="157" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">Looped (2 passes)</text>
+<rect x="434" y="144" width="17" height="15" rx="4" fill="url(#t3Grad)"/>
+<text x="458" y="157" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">Looped (3 passes)</text>
+<rect x="630" y="144" width="17" height="15" rx="4" fill="url(#greenGrad)"/>
+<text x="654" y="157" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="600" fill="#34D399">3p + LoopCD</text>
+<rect x="798" y="144" width="17" height="15" rx="4" fill="#FBBF24"/>
+<text x="822" y="157" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="600" fill="#FBBF24">Inkling-2-Mini (baseline)</text>
+<rect x="36" y="178" width="988" height="678" rx="14" fill="#111A2E" stroke="#28395E" stroke-width="1.2"/>
+<text x="58" y="212" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="1" fill="#38BDF8">BENCHMARK</text>
+<text x="276" y="212" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="1" fill="#38BDF8">ACCURACY (65%–100%)</text>
+<text x="646" y="212" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="1" fill="#FBBF24">INKLING</text>
+<text x="760" y="212" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="1" fill="#34D399">AVG TOKENS</text>
+<text x="955" y="212" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="1" fill="#F8FAFC">GAIN</text>
+<line x1="54" y1="226" x2="1006" y2="226" stroke="#28395E" stroke-width="1.2"/>
+<line x1="315.4" y1="228" x2="315.4" y2="828" stroke="#1E2D4D" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="315.4" y="847" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12" fill="#CBD5E1">70%</text>
+<line x1="394.3" y1="228" x2="394.3" y2="828" stroke="#1E2D4D" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="394.3" y="847" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12" fill="#CBD5E1">80%</text>
+<line x1="473.1" y1="228" x2="473.1" y2="828" stroke="#1E2D4D" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="473.1" y="847" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12" fill="#CBD5E1">90%</text>
+<line x1="552.0" y1="228" x2="552.0" y2="828" stroke="#1E2D4D" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="552.0" y="847" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12" fill="#CBD5E1">100%</text>
+<text x="58" y="264" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">LiveCodeBench v6</text>
+<text x="58" y="285" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Coding · 175 probs</text>
+<rect x="276" y="249" width="59.9" height="16" rx="4" fill="#475569"/>
+<text x="343.9" y="262" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">72.6%</text>
+<rect x="276" y="269" width="109.6" height="18" rx="4" fill="url(#t3Grad)"/>
+<text x="393.6" y="283" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#A78BFA">78.9% (3p)</text>
+<text x="646" y="264" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#FBBF24">82.3%</text>
+<text x="646" y="283" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" fill="#CBD5E1">23.2k tok</text>
+<text x="760" y="264" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">31.6k → 15.1k</text>
+<text x="760" y="283" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#34D399">v3.1 64k: 85.0%</text>
+<rect x="906" y="252" width="98" height="36" rx="8" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.3"/>
+<text x="955" y="275" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#34D399">+6.3 pts</text>
+<line x1="54" y1="311" x2="1006" y2="311" stroke="#1E2D4D" stroke-width="1"/>
+<text x="58" y="338" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">AIME 2024</text>
+<text x="58" y="359" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Math · 30 probs</text>
+<rect x="276" y="323" width="223.2" height="16" rx="4" fill="#475569"/>
+<text x="507.2" y="336" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">93.3%</text>
+<rect x="276" y="343" width="250.0" height="18" rx="4" fill="url(#t2Grad)"/>
+<text x="534.0" y="357" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#38BDF8">96.7%</text>
+<text x="646" y="348" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="15" fill="#CBD5E1">—</text>
+<text x="760" y="338" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">20.2k → 9.5k</text>
+<text x="760" y="357" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#34D399">-53% tok</text>
+<rect x="906" y="326" width="98" height="36" rx="8" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.3"/>
+<text x="955" y="349" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#34D399">+3.4 pts</text>
+<line x1="54" y1="385" x2="1006" y2="385" stroke="#1E2D4D" stroke-width="1"/>
+<text x="58" y="412" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">AIME 2025</text>
+<text x="58" y="433" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Math · 30 probs</text>
+<rect x="276" y="397" width="197.1" height="16" rx="4" fill="#475569"/>
+<text x="481.1" y="410" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">90.0%</text>
+<rect x="276" y="417" width="197.1" height="18" rx="4" fill="url(#greenGrad)"/>
+<text x="481.1" y="431" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#34D399">90.0% (3p+CD)</text>
+<text x="646" y="412" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#FBBF24">96.7%</text>
+<text x="646" y="431" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" fill="#CBD5E1">17.2k tok</text>
+<text x="760" y="412" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">19.6k → 10.0k</text>
+<text x="760" y="431" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#34D399">-49% tok (3p+CD)</text>
+<rect x="906" y="400" width="98" height="36" rx="8" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.3"/>
+<text x="955" y="423" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#34D399">Ties @ ½t</text>
+<line x1="54" y1="459" x2="1006" y2="459" stroke="#1E2D4D" stroke-width="1"/>
+<text x="58" y="486" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">MBPP+ Direct</text>
+<text x="58" y="507" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">No-think · 378 probs</text>
+<rect x="276" y="471" width="98.6" height="16" rx="4" fill="#475569"/>
+<text x="382.6" y="484" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">77.5%</text>
+<rect x="276" y="491" width="115.1" height="18" rx="4" fill="url(#t2Grad)"/>
+<text x="399.1" y="505" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#38BDF8">79.6%</text>
+<text x="646" y="486" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#FBBF24">77.8%</text>
+<text x="646" y="505" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" fill="#CBD5E1">395 tok</text>
+<text x="760" y="486" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">108 → 93 tok</text>
+<text x="760" y="505" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#34D399">4.2× &lt; Ink</text>
+<rect x="906" y="474" width="98" height="36" rx="8" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.3"/>
+<text x="955" y="497" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#34D399">+2.1 pts</text>
+<line x1="54" y1="533" x2="1006" y2="533" stroke="#1E2D4D" stroke-width="1"/>
+<text x="58" y="560" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">HumanEval+ Direct</text>
+<text x="58" y="581" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">No-think · 164 probs</text>
+<rect x="276" y="545" width="117.5" height="16" rx="4" fill="#475569"/>
+<text x="401.5" y="558" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">79.9%</text>
+<rect x="276" y="565" width="131.7" height="18" rx="4" fill="url(#t2Grad)"/>
+<text x="415.7" y="579" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#38BDF8">81.7%</text>
+<text x="646" y="560" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#FBBF24">82.9%</text>
+<text x="646" y="579" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" fill="#CBD5E1">562 tok</text>
+<text x="760" y="560" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">255 → 254</text>
+<text x="760" y="579" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#34D399">2.2× &lt; Ink</text>
+<rect x="906" y="548" width="98" height="36" rx="8" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.3"/>
+<text x="955" y="571" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#34D399">+1.8 pts</text>
+<line x1="54" y1="607" x2="1006" y2="607" stroke="#1E2D4D" stroke-width="1"/>
+<text x="58" y="634" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">HumanEval+ Think</text>
+<text x="58" y="655" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">CoT code · 164 probs</text>
+<rect x="276" y="619" width="131.7" height="16" rx="4" fill="#475569"/>
+<text x="415.7" y="632" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">81.7%</text>
+<rect x="276" y="639" width="141.2" height="18" rx="4" fill="url(#t3Grad)"/>
+<text x="425.2" y="653" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#A78BFA">82.9% (3p)</text>
+<text x="646" y="634" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#FBBF24">90.2%</text>
+<text x="646" y="653" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" fill="#CBD5E1">med. effort</text>
+<text x="760" y="634" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">1,878 → 640</text>
+<text x="760" y="653" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#34D399">-66% tok</text>
+<rect x="906" y="622" width="98" height="36" rx="8" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.3"/>
+<text x="955" y="645" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#34D399">+1.2 pts</text>
+<line x1="54" y1="681" x2="1006" y2="681" stroke="#1E2D4D" stroke-width="1"/>
+<text x="58" y="708" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">MMLU-Pro</text>
+<text x="58" y="729" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Knowledge · 500 probs</text>
+<rect x="276" y="693" width="135.6" height="16" rx="4" fill="#475569"/>
+<text x="419.6" y="706" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">82.2%</text>
+<rect x="276" y="713" width="143.5" height="18" rx="4" fill="url(#t3Grad)"/>
+<text x="427.5" y="727" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#A78BFA">83.2% (3p)</text>
+<text x="646" y="718" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="15" fill="#CBD5E1">—</text>
+<text x="760" y="708" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">4,968 → 1,580</text>
+<text x="760" y="727" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#34D399">3p+CD: 89.3%*</text>
+<rect x="906" y="696" width="98" height="36" rx="8" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.3"/>
+<text x="955" y="719" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#34D399">+1.0 pt</text>
+<line x1="54" y1="755" x2="1006" y2="755" stroke="#1E2D4D" stroke-width="1"/>
+<text x="58" y="782" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">GPQA Diamond</text>
+<text x="58" y="803" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">PhD science · 198</text>
+<rect x="276" y="767" width="172.7" height="16" rx="4" fill="#475569"/>
+<text x="456.7" y="780" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">86.9%</text>
+<rect x="276" y="787" width="136.4" height="18" rx="4" fill="url(#t3Grad)"/>
+<text x="420.4" y="801" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#A78BFA">82.3% (3p)</text>
+<text x="646" y="782" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#FBBF24">86.6%</text>
+<text x="646" y="801" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" fill="#CBD5E1">10.4k tok</text>
+<text x="760" y="782" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#E2E8F0">18.7k → 4.9k</text>
+<text x="760" y="801" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#38BDF8">24k: ties 80.8%</text>
+<rect x="906" y="770" width="98" height="36" rx="8" fill="#2C1424" stroke="#FB7185" stroke-opacity="0.7" stroke-width="1.3"/>
+<text x="955" y="793" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="700" fill="#FB7185">-4.6 pts*</text>
+<rect x="36" y="868" width="988" height="36" rx="8" fill="#16223B" stroke="#28395E" stroke-width="1"/>
+<text x="54" y="891" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#E2E8F0">*Update: LoopCD-Hidden (0 extra FLOPs) lifts 24k LiveCodeBench +22.5 pts vs Stock, MMLU-Pro (150) to 89.3%, and HumanEvalFix to 97.0%.</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="916" x2="1024" y2="916" stroke="#28395E" stroke-width="1"/>
+  <text x="36" y="941" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#CBD5E1">Click chart to view full-resolution PNG  ·  Apache 2.0 weights &amp; plugins</text>
+  <text x="1024" y="941" text-anchor="end" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="600" fill="#38BDF8">huggingface.co/sliderforthewin/Looped-Qwen3.8-27B</text>
+</svg>

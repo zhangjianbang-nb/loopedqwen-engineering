@@ -1,0 +1,23 @@
+{
+  "checkpoint": "runs/v2_coder/ckpt_100.safetensors",
+  "step": 100,
+  "latent_diag": {
+    "h_norm": {"0": 69.777, "1": 70.283, "2": 71.962, "3": 71.568},
+    "rel_drift": {"1": 0.05895, "2": 0.03993, "3": 0.03469},
+    "cosine": {"1": 0.99830, "2": 0.99950, "3": 0.99941},
+    "g_state_norm": 0.30100,
+    "g_state_absmax": 0.01656,
+    "g_mix_norm": 0.33581,
+    "mean_mixer_gamma_norm": 0.32307,
+    "max_mixer_gamma_norm": 0.34795
+  },
+  "retention_probe": {
+    "2": {"kl_mean": 0.17163, "kl_p95": 0.46810, "top1_agree": 0.94249, "top5_overlap": 0.86288},
+    "3": {"kl_mean": 0.16430, "kl_p95": 0.38117, "top1_agree": 0.93045, "top5_overlap": 0.86122}
+  },
+  "coding_val_direct_n20": {
+    "1": {"passed": 19, "n": 20, "pass_at_1": 0.95, "tok_per_s": 7.9, "mean_mtp_accept": 0.782},
+    "2": {"passed": 20, "n": 20, "pass_at_1": 1.00, "tok_per_s": 6.8, "mean_mtp_accept": 0.987, "paired_vs_T1": {"wins": 1, "losses": 0, "net": 1}},
+    "3": {"passed": 20, "n": 20, "pass_at_1": 1.00, "tok_per_s": 5.8, "mean_mtp_accept": 0.999, "paired_vs_T1": {"wins": 1, "losses": 0, "net": 1}}
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "turn_cap": 8192,
+  "total_cap": 16384,
+  "search_first": true
+}

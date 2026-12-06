@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="940" viewBox="0 0 1060 940">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090F1D"/>
+      <stop offset="55%" stop-color="#0E172B"/>
+      <stop offset="100%" stop-color="#091020"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="18%" cy="0%" r="58%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="t2Grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="t2Vert" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="t3Grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A78BFA"/>
+    </marker>
+  </defs>
+
+  <rect width="1060" height="940" fill="url(#bgGrad)"/>
+  <rect width="1060" height="940" fill="url(#topGlow)"/>
+
+  <!-- Header -->
+  <rect x="36" y="32" width="11" height="11" rx="3" fill="#38BDF8"/>
+  <text x="56" y="42" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.4" fill="#38BDF8">LATENT DEPTH + SPECULATIVE DECODING</text>
+  <text x="36" y="80" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="29" font-weight="800" fill="#F8FAFC" letter-spacing="-0.4">Why Looping Middle Layers Runs 3.7× Faster End-to-End</text>
+  <text x="36" y="109" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="400" fill="#CBD5E1">Calibrated MTP preserves tokens/sec while latent passes halve output length.</text>
+  <line x1="36" y1="127" x2="1024" y2="127" stroke="#28395E" stroke-width="1"/>
+
+  <rect x="36" y="144" width="17" height="15" rx="4" fill="#475569" stroke="#94A3B8" stroke-width="1"/>
+<text x="61" y="157" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">Stock Qwen3.8-27B (1 pass)</text>
+<rect x="308" y="144" width="17" height="15" rx="4" fill="#38BDF8"/>
+<text x="333" y="157" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">Looped Qwen3.8-27B (2 passes + calibrated MTP head)</text>
+<rect x="36" y="178" width="988" height="382" rx="14" fill="#111A2E" stroke="#28395E" stroke-width="1.2"/>
+<text x="62" y="212" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC">1. Latent Passes Cut &lt;think&gt; Tokens by 53%–69%</text>
+<text x="62" y="235" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="14.5" fill="#CBD5E1">Mean output tokens per problem on official 80k &amp; coding suites</text>
+<text x="62" y="291" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">MMLU-Pro (500)</text>
+<rect x="278" y="270" width="450.0" height="15" rx="4" fill="#475569"/>
+<text x="738.0" y="283" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#E2E8F0">4,968 tok</text>
+<rect x="278" y="289" width="139.7" height="17" rx="4" fill="url(#greenGrad)"/>
+<text x="427.7" y="303" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#34D399">1,542 tok</text>
+<rect x="874" y="272" width="126" height="32" rx="16" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.2"/>
+<text x="937" y="293" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="700" fill="#34D399">-69% tokens</text>
+<line x1="58" y1="316" x2="1002" y2="316" stroke="#1E2D4D" stroke-width="1"/>
+<text x="62" y="349" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">HumanEval+ Think</text>
+<rect x="278" y="328" width="450.0" height="15" rx="4" fill="#475569"/>
+<text x="738.0" y="341" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#E2E8F0">1,878 tok</text>
+<rect x="278" y="347" width="153.8" height="17" rx="4" fill="url(#greenGrad)"/>
+<text x="441.8" y="361" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#34D399">642 tok</text>
+<rect x="874" y="330" width="126" height="32" rx="16" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.2"/>
+<text x="937" y="351" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="700" fill="#34D399">-66% tokens</text>
+<line x1="58" y1="374" x2="1002" y2="374" stroke="#1E2D4D" stroke-width="1"/>
+<text x="62" y="407" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">MBPP+ Think</text>
+<rect x="278" y="386" width="450.0" height="15" rx="4" fill="#475569"/>
+<text x="738.0" y="399" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#E2E8F0">2,254 tok</text>
+<rect x="278" y="405" width="161.7" height="17" rx="4" fill="url(#greenGrad)"/>
+<text x="449.7" y="419" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#34D399">810 tok</text>
+<rect x="874" y="388" width="126" height="32" rx="16" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.2"/>
+<text x="937" y="409" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="700" fill="#34D399">-64% tokens</text>
+<line x1="58" y1="432" x2="1002" y2="432" stroke="#1E2D4D" stroke-width="1"/>
+<text x="62" y="465" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">LiveCodeBench v6</text>
+<rect x="278" y="444" width="450.0" height="15" rx="4" fill="#475569"/>
+<text x="738.0" y="457" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#E2E8F0">31,566 tok</text>
+<rect x="278" y="463" width="187.4" height="17" rx="4" fill="url(#greenGrad)"/>
+<text x="475.4" y="477" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#34D399">13,147 tok</text>
+<rect x="874" y="446" width="126" height="32" rx="16" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.2"/>
+<text x="937" y="467" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="700" fill="#34D399">-58% tokens</text>
+<line x1="58" y1="490" x2="1002" y2="490" stroke="#1E2D4D" stroke-width="1"/>
+<text x="62" y="523" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">AIME 2024</text>
+<rect x="278" y="502" width="450.0" height="15" rx="4" fill="#475569"/>
+<text x="738.0" y="515" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#E2E8F0">20,184 tok</text>
+<rect x="278" y="521" width="212.4" height="17" rx="4" fill="url(#greenGrad)"/>
+<text x="500.4" y="535" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#34D399">9,526 tok</text>
+<rect x="874" y="504" width="126" height="32" rx="16" fill="#063E31" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.2"/>
+<text x="937" y="525" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="700" fill="#34D399">-53% tokens</text>
+<rect x="36" y="578" width="988" height="300" rx="14" fill="#111A2E" stroke="#28395E" stroke-width="1.2"/>
+<text x="62" y="612" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" fill="#F8FAFC">2. Calibrated MTP Keeps Streaming at 99% Speed — Finishing 3.7× Faster</text>
+<text x="62" y="635" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="14.5" fill="#CBD5E1">3.57 accepted draft tokens/step absorbs the extra pass; half the tokens wins wall-clock</text>
+<text x="62" y="686" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#F8FAFC">M5 Max Decode Speed</text>
+<text x="62" y="706" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">Single-stream (B=1)</text>
+<rect x="278" y="672" width="450.0" height="15" rx="4" fill="#475569"/>
+<text x="738.0" y="685" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#E2E8F0">37.1 tok/s</text>
+<rect x="278" y="691" width="445.1" height="17" rx="4" fill="url(#t2Grad)"/>
+<text x="733.1" y="705" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#38BDF8">36.7 tok/s</text>
+<rect x="874" y="674" width="126" height="32" rx="16" fill="#0B2A3E" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.2"/>
+<text x="937" y="695" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="700" fill="#38BDF8">99% speed</text>
+<line x1="58" y1="726" x2="1002" y2="726" stroke="#1E2D4D" stroke-width="1"/>
+<text x="62" y="754" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#F8FAFC">Full 10-Suite H200 Eval</text>
+<text x="62" y="774" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">2,321 public problems</text>
+<rect x="278" y="740" width="450.0" height="15" rx="4" fill="#475569"/>
+<text x="738.0" y="753" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#E2E8F0">232.9 min</text>
+<rect x="278" y="759" width="120.2" height="17" rx="4" fill="url(#t2Grad)"/>
+<text x="408.2" y="773" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#38BDF8">62.2 min</text>
+<rect x="874" y="742" width="126" height="32" rx="16" fill="#0B2A3E" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.2"/>
+<text x="937" y="763" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="700" fill="#38BDF8">3.7× faster</text>
+<line x1="58" y1="794" x2="1002" y2="794" stroke="#1E2D4D" stroke-width="1"/>
+<text x="62" y="822" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#F8FAFC">M5 Max Math Latency</text>
+<text x="62" y="842" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">GSM8K CoT per problem</text>
+<rect x="278" y="808" width="450.0" height="15" rx="4" fill="#475569"/>
+<text x="738.0" y="821" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#E2E8F0">10.7 sec</text>
+<rect x="278" y="827" width="231.3" height="17" rx="4" fill="url(#t2Grad)"/>
+<text x="519.3" y="841" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="14.5" font-weight="700" fill="#38BDF8">5.5 sec</text>
+<rect x="874" y="810" width="126" height="32" rx="16" fill="#0B2A3E" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.2"/>
+<text x="937" y="831" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="13.5" font-weight="700" fill="#38BDF8">1.9× faster</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="896" x2="1024" y2="896" stroke="#28395E" stroke-width="1"/>
+  <text x="36" y="921" font-family="SF Pro Display, Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#CBD5E1">Measured on NVIDIA H200 (vLLM, 2,321 problems) and Apple M5 Max (mlx-serve, B=1)</text>
+  <text x="1024" y="921" text-anchor="end" font-family="SF Mono, JetBrains Mono, Menlo, monospace" font-size="12.5" font-weight="600" fill="#38BDF8">huggingface.co/sliderforthewin/Looped-Qwen3.8-27B</text>
+</svg>

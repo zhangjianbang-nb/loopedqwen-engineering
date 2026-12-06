@@ -1,0 +1,17 @@
+{
+  "loop_config": {
+    "core_start": 24,
+    "core_end": 40,
+    "num_passes": 4,
+    "mode": "anchor_reset",
+    "mixer_rank": 64,
+    "lora_rank": 16,
+    "coda_lora_rank": 8,
+    "coda_lora_layers": 8,
+    "deep_supervision": true,
+    "grad_checkpoint": true,
+    "max_passes": 8
+  },
+  "step": 300,
+  "T_max": 4
+}

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B17"/>
+      <stop offset="55%" stop-color="#0E172E"/>
+      <stop offset="100%" stop-color="#080D1B"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="15%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="92%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="violetBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="amberBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="greenBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glowCyan)"/>
+  <rect width="1200" height="675" fill="url(#glowViolet)"/>
+
+  <rect x="44" y="34" width="11" height="11" rx="3" fill="#38BDF8"/>
+  <text x="66" y="44" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="#38BDF8">COMPETITIVE CODING · STOCK vs LOOPED vs +LOOPCD</text>
+  <text x="44" y="94" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="36" font-weight="800" fill="#F8FAFC" letter-spacing="-0.6">LiveCodeBench v6: Loop + LoopCD Lifts Coding Further</text>
+
+  <text x="44" y="128" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="18.5" fill="#CBD5E1">Free LoopCD-Hidden extrapolation (arXiv:2610.02185) stacks another +3.3 to +10.0 pts onto latent looping.</text>
+<rect x="44" y="152" width="588" height="376" rx="16" fill="#11192E" stroke="#253459" stroke-width="1.2"/>
+<text x="68" y="188" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="21.5" font-weight="800" fill="#F8FAFC">LiveCodeBench v6 — 24k Paired Lift</text>
+<text x="68" y="211" font-family="SF Mono, Menlo, monospace" font-size="12.5" fill="#CBD5E1">v3.1 (ckpt_200 · 40 probs) · paired seeds · 0 extra FLOPs</text>
+<rect x="68" y="225" width="540" height="30" rx="8" fill="#062E26" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.1"/>
+<text x="338.0" y="245" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="12.5" font-weight="800" fill="#34D399">+22.5 pts vs Stock (+9/0)  ·  +10.0 pts from LoopCD (+4/0)</text>
+<line x1="74" y1="476" x2="602" y2="476" stroke="#253459" stroke-width="1.5"/>
+<rect x="96.4" y="435.0" width="104" height="41.0" rx="8" fill="#475569" stroke="#94A3B8" stroke-width="1"/>
+<text x="148.4" y="425.0" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="19.5" font-weight="800" fill="#E2E8F0">55.0%</text>
+<text x="148.4" y="498" text-anchor="middle" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Stock (1p)</text>
+<text x="148.4" y="516" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.5" fill="#CBD5E1">22/40</text>
+<rect x="222.8" y="383.7" width="104" height="92.3" rx="8" fill="url(#violetBar)"/>
+<text x="274.8" y="373.7" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="19.5" font-weight="800" fill="#A78BFA">67.5%</text>
+<text x="274.8" y="352.7" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#CBD5E1">+12.5 pts</text>
+<text x="274.8" y="498" text-anchor="middle" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Looped (3p)</text>
+<text x="274.8" y="516" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.5" fill="#CBD5E1">no LoopCD</text>
+<rect x="349.2" y="352.9" width="104" height="123.1" rx="8" fill="url(#cyanBar)"/>
+<text x="401.2" y="342.9" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="19.5" font-weight="800" fill="#38BDF8">75.0%</text>
+<text x="401.2" y="321.9" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#CBD5E1">+20.0 pts</text>
+<text x="401.2" y="498" text-anchor="middle" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">2p + LoopCD</text>
+<text x="401.2" y="516" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.5" fill="#CBD5E1">ω = 0.25</text>
+<rect x="475.6" y="342.7" width="104" height="133.3" rx="8" fill="url(#greenBar)" stroke="#D1FAE5" stroke-width="2.4"/>
+<text x="527.6" y="332.7" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="19.5" font-weight="800" fill="#34D399">77.5%</text>
+<text x="527.6" y="311.7" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.5" font-weight="700" fill="#34D399">+22.5 pts</text>
+<text x="527.6" y="498" text-anchor="middle" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#34D399">3p + LoopCD ★</text>
+<text x="527.6" y="516" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.5" fill="#CBD5E1">ω = 0.15</text>
+<rect x="652" y="152" width="504" height="376" rx="16" fill="#11192E" stroke="#253459" stroke-width="1.2"/>
+<text x="676" y="188" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="21.5" font-weight="800" fill="#F8FAFC">LiveCodeBench v6 — 60-Prob &amp; 80k</text>
+<text x="676" y="211" font-family="SF Mono, Menlo, monospace" font-size="12.5" fill="#CBD5E1">Same pattern across 24k (+LoopCD), 64k, and 80k full suite</text>
+<rect x="672" y="230" width="464" height="142" rx="12" fill="#16213B" stroke="#253459" stroke-width="1"/>
+<text x="688" y="255" font-family="SF Mono, Menlo, monospace" font-size="12" font-weight="800" fill="#38BDF8">24K CAP (60 PROBS PAIRED · v3 + LOOPCD)</text>
+<text x="688" y="286" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Stock Qwen3.8 (1p)</text>
+<rect x="854" y="274" width="93.2" height="16" rx="4" fill="#475569"/>
+<text x="955.2" y="287" font-family="SF Mono, Menlo, monospace" font-size="12.5" font-weight="800" fill="#E2E8F0">56.7%</text>
+<text x="688" y="317" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Looped (2p, ω=0)</text>
+<rect x="854" y="305" width="123.3" height="16" rx="4" fill="url(#cyanBar)"/>
+<text x="985.3" y="318" font-family="SF Mono, Menlo, monospace" font-size="12.5" font-weight="800" fill="#38BDF8">75.0% (+18.3)</text>
+<text x="688" y="348" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#34D399">3p + LoopCD ★</text>
+<rect x="854" y="336" width="131.6" height="16" rx="4" fill="url(#greenBar)"/>
+<text x="993.6" y="349" font-family="SF Mono, Menlo, monospace" font-size="12.5" font-weight="800" fill="#34D399">80.0% (+23.3 pts)</text>
+<rect x="672" y="384" width="464" height="126" rx="12" fill="#16213B" stroke="#253459" stroke-width="1"/>
+<text x="688" y="409" font-family="SF Mono, Menlo, monospace" font-size="12" font-weight="800" fill="#A78BFA">64K UNCAPPED (60 PROBS · v3.1 ADAPTER)</text>
+<text x="688" y="441" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Stock Qwen3.8 (1p)</text>
+<rect x="854" y="428" width="120.5" height="17" rx="4" fill="#475569"/>
+<text x="982.5" y="442" font-family="SF Mono, Menlo, monospace" font-size="12.5" font-weight="800" fill="#E2E8F0">73.3% (24.6k tok)</text>
+<text x="688" y="475" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#A78BFA">Looped v3.1 (2p) ★</text>
+<rect x="854" y="462" width="139.8" height="17" rx="4" fill="url(#violetBar)"/>
+<text x="1001.8" y="476" font-family="SF Mono, Menlo, monospace" font-size="12.5" font-weight="800" fill="#A78BFA">85.0% (+11.7 pts)</text>
+<text x="688" y="498" font-family="SF Mono, Menlo, monospace" font-size="11.5" font-weight="600" fill="#34D399">Full 175 probs @ 80k: 72.6% Stock → 78.9% (3p, +6.3 pts)</text>
+<rect x="44" y="544" width="1112" height="54" rx="12" fill="#0A1F33" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="600.0" y="577" text-anchor="middle" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#F8FAFC">LoopCD-Hidden (<tspan fill="#34D399">0 extra FLOPs · 0 extra KV cache</tspan>) · Thanks <tspan fill="#38BDF8">@beamivalice</tspan> (sushi / mlx-serve#1348)</text>
+
+  <line x1="44" y1="623" x2="1156" y2="623" stroke="#253459" stroke-width="1"/>
+  <text x="44" y="651" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#94A3B8">Official Qwen3.8 Thinking config · 3 passes + LoopCD (ω=0.15) is now the default profile</text>
+  <text x="1156" y="651" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8">github.com/jasontitus/loopedqwen</text>
+</svg>

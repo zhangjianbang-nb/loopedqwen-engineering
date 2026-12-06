@@ -1,0 +1,118 @@
+{
+  "instance_id": "pallets__flask-5014",
+  "arm": "qwen38-base-off",
+  "finish": "stop",
+  "actions": 5,
+  "tokens": 580,
+  "seconds": 451.34663491602987,
+  "prediction": "diff --git a/src/flask/blueprints.py b/src/flask/blueprints.py\nindex eb50585d..409766b2 100644\n--- a/src/flask/blueprints.py\n+++ b/src/flask/blueprints.py\n@@ -190,8 +190,8 @@ class Blueprint(Scaffold):\n             root_path=root_path,\n         )\n \n-        if \".\" in name:\n-            raise ValueError(\"'name' may not contain a dot '.' character.\")\n+        if not name or name[0] == \".\" or \".\" in name:\n+            raise ValueError(\"'name' may not be empty or contain a dot '.' character.\")\n \n         self.name = name\n         self.url_prefix = url_prefix\n",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Fix the issue in the checked-out repository. Use the bash tool for inspecting and editing tracked source; no internet. You have up to 6 tool calls. Make the working tree contain the fix before you finish. Do not edit tests. The testbed Python is /opt/miniconda3/envs/testbed/bin/python."
+    },
+    {
+      "role": "user",
+      "content": "Require a non-empty name for Blueprints\nThings do not work correctly if a Blueprint is given an empty name (e.g. #4944).\r\nIt would be helpful if a `ValueError` was raised when trying to do that.\n"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && git log --oneline -3 && grep -rn \\\"class Blueprint\\\" --include=\\\"*.py\\\" | head\"}"
+          },
+          "type": "function",
+          "id": "b2e8c8be-a796-4e82-86b1-d9dccb615973"
+        }
+      ],
+      "content": null
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "b2e8c8be-a796-4e82-86b1-d9dccb615973",
+      "content": "exit 0\n966bb873 SWE-bench\n7ee9ceb7 Merge branch '2.2.x'\ncac56a2b Merge pull request #5026 from pallets/werkzeug-compat\nsrc/flask/blueprints.py:32:class BlueprintSetupState:\nsrc/flask/blueprints.py:117:class Blueprint(Scaffold):\ntests/test_async.py:18:class BlueprintError(Exception):\n"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && sed -n 117,180p src/flask/blueprints.py\"}"
+          },
+          "type": "function",
+          "id": "38e73207-a343-48d2-854f-902e9ac4dfb1"
+        }
+      ],
+      "content": null
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "38e73207-a343-48d2-854f-902e9ac4dfb1",
+      "content": "exit 0\nclass Blueprint(Scaffold):\n    \"\"\"Represents a blueprint, a collection of routes and other\n    app-related functions that can be registered on a real application\n    later.\n\n    A blueprint is an object that allows defining application functions\n    without requiring an application object ahead of time. It uses the\n    same decorators as :class:`~flask.Flask`, but defers the need for an\n    application by recording them for later registration.\n\n    Decorating a function with a blueprint creates a deferred function\n    that is called with :class:`~flask.blueprints.BlueprintSetupState`\n    when the blueprint is registered on an application.\n\n    See :doc:`/blueprints` for more information.\n\n    :param name: The name of the blueprint. Will be prepended to each\n        endpoint name.\n    :param import_name: The name of the blueprint package, usually\n        ``__name__``. This helps locate the ``root_path`` for the\n        blueprint.\n    :param static_folder: A folder with static files that should be\n        served by the blueprint's static route. The path is relative to\n        the blueprint's root path. Blueprint static files are disabled\n        by default.\n    :param static_url_path: The url to serve static files from.\n        Defaults to ``static_folder``. If the blueprint does not have\n        a ``url_prefix``, the app's static route will take precedence,\n        and the blueprint's static files won't be accessible.\n    :param template_folder: A folder with templates that should be added\n        to the app's template search path. The path is relative to the\n        blueprint's root path. Blueprint templates are disabled by\n        default. Blueprint templates have a lower precedence than those\n        in the app's templates folder.\n    :param url_prefix: A path to prepend to all of the blueprint's URLs,\n        to make them distinct from the rest of the app's routes.\n    :param subdomain: A subdomain that blueprint routes will match on by\n        default.\n    :param url_defaults: A dict of default values that blueprint routes\n        will receive by default.\n    :param root_path: By default, the blueprint will automatically set\n        this based on ``import_name``. In certain situations this\n        automatic detection can fail, so the path can be specified\n        manually instead.\n\n    .. versionchanged:: 1.1.0\n        Blueprints have a ``cli`` group to register nested CLI commands.\n        The ``cli_group`` parameter controls the name of the group under\n        the ``flask`` command.\n\n    .. versionadded:: 0.7\n    \"\"\"\n\n    _got_registered_once = False\n\n    def __init__(\n        self,\n        name: str,\n        import_name: str,\n        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,\n        static_url_path: t.Optional[str] = None,\n        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,\n        url_prefix: t.Optional[str] = None,\n        subdomain: t.Optional[str] = None,\n"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && sed -n 180,210p src/flask/blueprints.py\"}"
+          },
+          "type": "function",
+          "id": "d3e432ca-2e8f-4129-911d-00f3fbde5834"
+        }
+      ],
+      "content": null
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "d3e432ca-2e8f-4129-911d-00f3fbde5834",
+      "content": "exit 0\n        subdomain: t.Optional[str] = None,\n        url_defaults: t.Optional[dict] = None,\n        root_path: t.Optional[str] = None,\n        cli_group: t.Optional[str] = _sentinel,  # type: ignore\n    ):\n        super().__init__(\n            import_name=import_name,\n            static_folder=static_folder,\n            static_url_path=static_url_path,\n            template_folder=template_folder,\n            root_path=root_path,\n        )\n\n        if \".\" in name:\n            raise ValueError(\"'name' may not contain a dot '.' character.\")\n\n        self.name = name\n        self.url_prefix = url_prefix\n        self.subdomain = subdomain\n        self.deferred_functions: t.List[DeferredSetupFunction] = []\n\n        if url_defaults is None:\n            url_defaults = {}\n\n        self.url_values_defaults = url_defaults\n        self.cli_group = cli_group\n        self._blueprints: t.List[t.Tuple[\"Blueprint\", dict]] = []\n\n    def _check_setup_finished(self, f_name: str) -> None:\n        if self._got_registered_once:\n            raise AssertionError(\n"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && python - <<'EOF'\\nimport re\\np = 'src/flask/blueprints.py'\\ns = open(p).read()\\nold = \\\"\\\"\\\"        if \\\".\\\" in name:\\n            raise ValueError(\\\"'name' may not contain a dot '.' character.\\\")\\n\\\"\\\"\\\"\\nnew = \\\"\\\"\\\"        if not name or name[0] == \\\".\\\" or \\\".\\\" in name:\\n            raise ValueError(\\\"'name' may not be empty or contain a dot '.' character.\\\")\\n\\\"\\\"\\\"\\nassert old in s\\ns = s.replace(old, new)\\nopen(p, 'w').write(s)\\nEOF\\ngrep -n \\\"may not\\\" src/flask/blueprints.py\"}"
+          },
+          "type": "function",
+          "id": "34cb8375-0e1a-4149-847d-f9bb26a2f9a6"
+        }
+      ],
+      "content": null
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "34cb8375-0e1a-4149-847d-f9bb26a2f9a6",
+      "content": "exit 0\n194:            raise ValueError(\"'name' may not be empty or contain a dot '.' character.\")\n420:            raise ValueError(\"'endpoint' may not contain a dot '.' character.\")\n423:            raise ValueError(\"'view_func' name may not contain a dot '.' character.\")\n"
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "bash",
+            "arguments": "{\"command\": \"cd /testbed && /opt/miniconda3/envs/testbed/bin/python -c \\\"\\nfrom flask import Blueprint\\nfor bad in ['', '.foo']:\\n    try:\\n        Blueprint(bad, __name__)\\n    except ValueError as e:\\n        print('OK:', e)\\n    else:\\n        print('FAIL', repr(bad))\\nBlueprint('ok', __name__); print('valid ok')\\n\\\" && /opt/miniconda3/envs/testbed/bin/python -m pytest tests/test_blueprints.py -q 2>&1 | tail -3\"}"
+          },
+          "type": "function",
+          "id": "4bfa14c1-1c12-4971-9e08-46f43b522374"
+        }
+      ],
+      "content": null
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "4bfa14c1-1c12-4971-9e08-46f43b522374",
+      "content": "exit 0\nOK: 'name' may not be empty or contain a dot '.' character.\nOK: 'name' may not be empty or contain a dot '.' character.\nvalid ok\n...........................................................              [100%]\n59 passed in 0.21s\n"
+    },
+    {
+      "role": "assistant",
+      "content": "Fixed. In `src/flask/blueprints.py`, `Blueprint.__init__` now raises a `ValueError` when the name is empty (or starts with a dot), in addition to the existing check for dots:\n\n```python\nif not name or name[0] == \".\" or \".\" in name:\n    raise ValueError(\"'name' may not be empty or contain a dot '.' character.\")\n```\n\nVerified: `Blueprint(\"\", ...)` and `Blueprint(\".foo\", ...)` raise `ValueError`, valid names still work, and all 59 blueprint tests pass."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B17"/>
+      <stop offset="55%" stop-color="#0E172E"/>
+      <stop offset="100%" stop-color="#080D1B"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="15%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="92%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="violetBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="amberBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="greenBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glowCyan)"/>
+  <rect width="1200" height="675" fill="url(#glowViolet)"/>
+
+  <rect x="44" y="34" width="11" height="11" rx="3" fill="#38BDF8"/>
+  <text x="66" y="44" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="#38BDF8">BRINGING INKLING-2-MINI ARCHITECTURE TO QWEN3.8-27B</text>
+  <text x="44" y="94" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="36" font-weight="800" fill="#F8FAFC" letter-spacing="-0.6">Latent Recurrent Depth on Frozen 27B</text>
+
+  <text x="44" y="130" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19.5" font-weight="400" fill="#94A3B8">Retrofitting Inkling-2-Mini’s recurrent latent passes + native MTP onto frozen Qwen3.8-27B (+0.23% params).</text>
+<rect x="44" y="162" width="356" height="354" rx="18" fill="#1A1336" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.8"/>
+<rect x="44" y="162" width="356" height="6" rx="3" fill="#A78BFA"/>
+<text x="70" y="206" font-family="SF Mono, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.3" fill="#A78BFA">COMPETITIVE CODING</text>
+<text x="70" y="300" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6" fill="#F8FAFC">+6.3 pp</text>
+<text x="70" y="352" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="23" font-weight="700" fill="#A78BFA">LiveCodeBench v6</text>
+<line x1="70" y1="380" x2="374" y2="380" stroke="#253459" stroke-width="1"/>
+<text x="70" y="420" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16.5" font-weight="600" fill="#F8FAFC">72.6% Base → 78.9% (T=3)</text>
+<text x="70" y="450" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#94A3B8">Closes 65% of gap to Inkling 82.3%</text>
+<rect x="422" y="162" width="356" height="354" rx="18" fill="#0B2036" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.8"/>
+<rect x="422" y="162" width="356" height="6" rx="3" fill="#38BDF8"/>
+<text x="448" y="206" font-family="SF Mono, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.3" fill="#38BDF8">OLYMPIAD MATH (80K)</text>
+<text x="448" y="300" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6" fill="#F8FAFC">96.7%</text>
+<text x="448" y="352" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="23" font-weight="700" fill="#38BDF8">AIME 2024 Official</text>
+<line x1="448" y1="380" x2="752" y2="380" stroke="#253459" stroke-width="1"/>
+<text x="448" y="420" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16.5" font-weight="600" fill="#F8FAFC">93.3% Base → 96.7% (T=2)</text>
+<text x="448" y="450" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#94A3B8">-53% tokens · 0 cap timeouts</text>
+<rect x="800" y="162" width="356" height="354" rx="18" fill="#062B25" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.8"/>
+<rect x="800" y="162" width="356" height="6" rx="3" fill="#34D399"/>
+<text x="826" y="206" font-family="SF Mono, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.3" fill="#34D399">TOKEN &amp; SPEED GAIN</text>
+<text x="826" y="300" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6" fill="#F8FAFC">-58%</text>
+<text x="826" y="352" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="23" font-weight="700" fill="#34D399">Fewer Surface Tokens</text>
+<line x1="826" y1="380" x2="1130" y2="380" stroke="#253459" stroke-width="1"/>
+<text x="826" y="420" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="16.5" font-weight="600" fill="#F8FAFC">36.7 vs 37.1 tok/s via BF16 MTP</text>
+<text x="826" y="450" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#94A3B8">3.7× faster 10-suite eval</text>
+<rect x="44" y="540" width="1112" height="58" rx="12" fill="#11192E" stroke="#253459" stroke-width="1.2"/>
+<circle cx="68" cy="569" r="5" fill="#38BDF8"/>
+<text x="82" y="574" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#F8FAFC">HF: ~1 GB overlay</text>
+<circle cx="322" cy="569" r="5" fill="#34D399"/>
+<text x="336" y="574" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#F8FAFC">mlx-serve plugin (Apple Silicon)</text>
+<circle cx="676" cy="569" r="5" fill="#A78BFA"/>
+<text x="690" y="574" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#F8FAFC">vLLM plugin (CUDA / H200)</text>
+<circle cx="966" cy="569" r="5" fill="#F59E0B"/>
+<text x="980" y="574" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="600" fill="#F8FAFC">Runtime T=1 / 2 / 3</text>
+
+  <line x1="44" y1="623" x2="1156" y2="623" stroke="#253459" stroke-width="1"/>
+  <text x="44" y="651" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#94A3B8">Official 80k EvalScope benchmarks · 62.8M gated workspace adapter (0.23% of 27B)</text>
+  <text x="1156" y="651" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8">github.com/jasontitus/loopedqwen</text>
+</svg>

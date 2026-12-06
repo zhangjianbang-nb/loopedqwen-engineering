@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B17"/>
+      <stop offset="55%" stop-color="#0E172E"/>
+      <stop offset="100%" stop-color="#080D1B"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="15%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="92%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="violetBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="amberBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="greenBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glowCyan)"/>
+  <rect width="1200" height="675" fill="url(#glowViolet)"/>
+
+  <rect x="44" y="34" width="11" height="11" rx="3" fill="#38BDF8"/>
+  <text x="66" y="44" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="#38BDF8">INKLING-STYLE LATENT EFFICIENCY + CALIBRATED MTP</text>
+  <text x="44" y="94" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="36" font-weight="800" fill="#F8FAFC" letter-spacing="-0.6">More Latent Depth = Half the Surface Tokens</text>
+
+  <text x="44" y="130" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19" fill="#94A3B8">Latent passes compress verbose Chain-of-Thought while calibrated BF16 MTP preserves decode speed.</text>
+<rect x="44" y="154" width="1112" height="370" rx="16" fill="#11192E" stroke="#253459" stroke-width="1.2"/>
+<rect x="72" y="174" width="16" height="16" rx="4" fill="#475569"/>
+<text x="96" y="187" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#94A3B8">Qwen3.8-27B Base (T=1 · Mean Output Tokens)</text>
+<rect x="490" y="174" width="16" height="16" rx="4" fill="#34D399"/>
+<text x="514" y="187" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#34D399">Looped Qwen3.8 v3 (T=2 · Mean Output Tokens)</text>
+<text x="72" y="244" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19.5" font-weight="700" fill="#F8FAFC">MMLU-Pro (500)</text>
+<text x="72" y="265" font-family="SF Mono, Menlo, monospace" font-size="12" fill="#64748B">+1.0 pp at T=3 · caps 23→0</text>
+<rect x="310" y="228" width="480" height="18" rx="5" fill="#475569"/>
+<text x="802" y="242" font-family="SF Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#94A3B8">4,968 tok</text>
+<rect x="310" y="252" width="149.0" height="22" rx="5" fill="url(#greenBar)"/>
+<text x="471.0" y="269" font-family="SF Mono, Menlo, monospace" font-size="15.5" font-weight="800" fill="#34D399">1,542 tok</text>
+<rect x="912" y="232" width="214" height="38" rx="19" fill="#064E3B" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.4"/>
+<text x="1019" y="257" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="15.5" font-weight="800" fill="#34D399">-69% TOKENS</text>
+<line x1="68" y1="288" x2="1132" y2="288" stroke="#1E2B4A" stroke-width="1"/>
+<text x="72" y="318" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19.5" font-weight="700" fill="#F8FAFC">HumanEval+ Think</text>
+<text x="72" y="339" font-family="SF Mono, Menlo, monospace" font-size="12" fill="#64748B">+1.2 pp T=3 (640t) · Ink: med</text>
+<rect x="310" y="302" width="480" height="18" rx="5" fill="#475569"/>
+<text x="802" y="316" font-family="SF Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#94A3B8">1,878 tok</text>
+<rect x="310" y="326" width="164.1" height="22" rx="5" fill="url(#greenBar)"/>
+<text x="486.1" y="343" font-family="SF Mono, Menlo, monospace" font-size="15.5" font-weight="800" fill="#34D399">642 tok</text>
+<rect x="912" y="306" width="214" height="38" rx="19" fill="#064E3B" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.4"/>
+<text x="1019" y="331" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="15.5" font-weight="800" fill="#34D399">-66% TOKENS</text>
+<line x1="68" y1="362" x2="1132" y2="362" stroke="#1E2B4A" stroke-width="1"/>
+<text x="72" y="392" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19.5" font-weight="700" fill="#F8FAFC">LiveCodeBench v6</text>
+<text x="72" y="413" font-family="SF Mono, Menlo, monospace" font-size="12" fill="#64748B">T=3: 15.1k · Ink: 23.2k tok</text>
+<rect x="310" y="376" width="480" height="18" rx="5" fill="#475569"/>
+<text x="802" y="390" font-family="SF Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#94A3B8">31,566 tok</text>
+<rect x="310" y="400" width="199.9" height="22" rx="5" fill="url(#greenBar)"/>
+<text x="521.9" y="417" font-family="SF Mono, Menlo, monospace" font-size="15.5" font-weight="800" fill="#34D399">13,147 tok</text>
+<rect x="912" y="380" width="214" height="38" rx="19" fill="#064E3B" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.4"/>
+<text x="1019" y="405" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="15.5" font-weight="800" fill="#34D399">-58% TOKENS</text>
+<line x1="68" y1="436" x2="1132" y2="436" stroke="#1E2B4A" stroke-width="1"/>
+<text x="72" y="466" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19.5" font-weight="700" fill="#F8FAFC">AIME 2024 (80k)</text>
+<text x="72" y="487" font-family="SF Mono, Menlo, monospace" font-size="12" fill="#64748B">96.7% · Ink AIME25: 17.2k tok</text>
+<rect x="310" y="450" width="480" height="18" rx="5" fill="#475569"/>
+<text x="802" y="464" font-family="SF Mono, Menlo, monospace" font-size="14" font-weight="600" fill="#94A3B8">20,184 tok</text>
+<rect x="310" y="474" width="226.5" height="22" rx="5" fill="url(#greenBar)"/>
+<text x="548.5" y="491" font-family="SF Mono, Menlo, monospace" font-size="15.5" font-weight="800" fill="#34D399">9,526 tok</text>
+<rect x="912" y="454" width="214" height="38" rx="19" fill="#064E3B" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.4"/>
+<text x="1019" y="479" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="15.5" font-weight="800" fill="#34D399">-53% TOKENS</text>
+<rect x="44" y="542" width="1112" height="56" rx="12" fill="#0B2236" stroke="#0EA5E9" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="600.0" y="576" text-anchor="middle" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">Calibrated MTP keeps T=2 at <tspan fill="#38BDF8">36.7 tok/s</tspan> (vs <tspan fill="#94A3B8">37.1</tspan>) — completing all 10 suites <tspan fill="#34D399">3.7× faster</tspan> on H200.</text>
+
+  <line x1="44" y1="623" x2="1156" y2="623" stroke="#253459" stroke-width="1"/>
+  <text x="44" y="651" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#94A3B8">Official 80k EvalScope token counts · Apple M5 Max B=1 MTP decode (3.57 accepts/round)</text>
+  <text x="1156" y="651" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8">github.com/jasontitus/loopedqwen</text>
+</svg>

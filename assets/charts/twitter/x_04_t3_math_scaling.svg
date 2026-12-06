@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B17"/>
+      <stop offset="55%" stop-color="#0E172E"/>
+      <stop offset="100%" stop-color="#080D1B"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="15%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="92%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="violetBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="amberBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="greenBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glowCyan)"/>
+  <rect width="1200" height="675" fill="url(#glowViolet)"/>
+
+  <rect x="44" y="34" width="11" height="11" rx="3" fill="#38BDF8"/>
+  <text x="66" y="44" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="#38BDF8">RUNTIME DEPTH SCALING + ZERO-FORK PLUGINS</text>
+  <text x="44" y="94" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="36" font-weight="800" fill="#F8FAFC" letter-spacing="-0.6">Dial Up to T=3 &amp; Run on Mac or CUDA</text>
+
+  <text x="44" y="130" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19" fill="#94A3B8">Dial recurrent depth at runtime (T=1/2/3) — and run anywhere via HuggingFace, mlx-serve &amp; vLLM.</text>
+<rect x="44" y="156" width="686" height="442" rx="16" fill="#11192E" stroke="#253459" stroke-width="1.2"/>
+<text x="70" y="194" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">LiveCodeBench v6 (80k) — Runtime Depth Scaling</text>
+<text x="70" y="218" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#94A3B8">n=175 · T=3 jumps +6.3 pp at -52% tokens vs Base Qwen3.8</text>
+<line x1="118" y1="512.0" x2="684" y2="512.0" stroke="#1E2B4A" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="106" y="517.0" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#64748B">70%</text>
+<line x1="118" y1="428.7" x2="684" y2="428.7" stroke="#1E2B4A" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="106" y="433.7" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#64748B">75%</text>
+<line x1="118" y1="345.3" x2="684" y2="345.3" stroke="#1E2B4A" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="106" y="350.3" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#64748B">80%</text>
+<line x1="118" y1="262.0" x2="684" y2="262.0" stroke="#1E2B4A" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="106" y="267.0" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#64748B">85%</text>
+<line x1="118" y1="307.0" x2="684" y2="307.0" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="128" y="299.0" font-family="SF Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#F59E0B">Inkling-2-Mini (3p MoE): 82.3% (23.2k tok)</text>
+<path d="M 196.0,468.7 L 401.0,460.3 L 606.0,363.7 L 606.0,512.0 L 196.0,512.0 Z" fill="#A78BFA" fill-opacity="0.14"/>
+<line x1="196.0" y1="468.7" x2="401.0" y2="460.3" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round"/>
+<line x1="401.0" y1="460.3" x2="606.0" y2="363.7" stroke="#A78BFA" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="196.0" cy="468.7" r="12.5" fill="#94A3B8" stroke="#080D1A" stroke-width="4"/>
+<text x="196.0" y="448.7" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="22" font-weight="800" fill="#94A3B8">72.6%</text>
+<text x="196.0" y="540" text-anchor="middle" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Base (T=1)</text>
+<text x="196.0" y="561" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#64748B">31.6k tok</text>
+<circle cx="401.0" cy="460.3" r="12.5" fill="#38BDF8" stroke="#080D1A" stroke-width="4"/>
+<text x="401.0" y="440.3" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="22" font-weight="800" fill="#38BDF8">73.1%</text>
+<text x="401.0" y="416.3" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="700" fill="#34D399">-58% tok</text>
+<text x="401.0" y="540" text-anchor="middle" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Looped T=2</text>
+<text x="401.0" y="561" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#64748B">13.1k tok</text>
+<circle cx="606.0" cy="363.7" r="12.5" fill="#A78BFA" stroke="#080D1A" stroke-width="4"/>
+<text x="606.0" y="343.7" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="22" font-weight="800" fill="#A78BFA">78.9%</text>
+<text x="606.0" y="319.7" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="700" fill="#34D399">+6.3 pp</text>
+<text x="606.0" y="540" text-anchor="middle" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Looped T=3</text>
+<text x="606.0" y="561" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#64748B">15.1k tok</text>
+<rect x="752" y="156" width="404" height="442" rx="16" fill="#11192E" stroke="#253459" stroke-width="1.2"/>
+<text x="776" y="194" font-family="SF Mono, Menlo, monospace" font-size="13.5" font-weight="700" letter-spacing="1.2" fill="#38BDF8">RUN IT TODAY (APACHE 2.0)</text>
+<rect x="774" y="216" width="360" height="104" rx="12" fill="#0B2438" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.4"/>
+<text x="790" y="241" font-family="SF Mono, Menlo, monospace" font-size="12" font-weight="800" fill="#38BDF8">HUGGING FACE WEIGHTS</text>
+<text x="790" y="265" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">~1.0 GB Drop-In Overlay</text>
+<text x="790" y="288" font-family="SF Mono, Menlo, monospace" font-size="12.5" fill="#94A3B8">sliderforthewin/Looped-Qwen3.8-27B</text>
+<text x="790" y="307" font-family="SF Mono, Menlo, monospace" font-size="12.5" fill="#34D399">240 MB loop + 810 MB BF16 MTP</text>
+<rect x="774" y="336" width="360" height="104" rx="12" fill="#062B25" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.4"/>
+<text x="790" y="361" font-family="SF Mono, Menlo, monospace" font-size="12" font-weight="800" fill="#34D399">MLX-SERVE PLUGIN</text>
+<text x="790" y="385" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">Zero-Fork Apple Silicon</text>
+<text x="790" y="408" font-family="SF Mono, Menlo, monospace" font-size="12.5" fill="#94A3B8">mlx-serve plugin install (.dylib)</text>
+<text x="790" y="427" font-family="SF Mono, Menlo, monospace" font-size="12.5" fill="#34D399">36.7 tok/s on M5 Max + MTP</text>
+<rect x="774" y="456" width="360" height="104" rx="12" fill="#1D143B" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.4"/>
+<text x="790" y="481" font-family="SF Mono, Menlo, monospace" font-size="12" font-weight="800" fill="#A78BFA">VLLM PLUGIN</text>
+<text x="790" y="505" font-family="SF Pro Display, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">Zero-Fork CUDA / H200</text>
+<text x="790" y="528" font-family="SF Mono, Menlo, monospace" font-size="12.5" fill="#94A3B8">pip install vllm-looped-qwen38</text>
+<text x="790" y="547" font-family="SF Mono, Menlo, monospace" font-size="12.5" fill="#34D399">46× faster batch eval</text>
+
+  <line x1="44" y1="623" x2="1156" y2="623" stroke="#253459" stroke-width="1"/>
+  <text x="44" y="651" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#94A3B8">v3.1 + LoopCD (ω=0.15) lifts T=3 another +3.2 pp across 314 items · Full code &amp; JSONLs open</text>
+  <text x="1156" y="651" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="13" font-weight="600" fill="#38BDF8">github.com/jasontitus/loopedqwen</text>
+</svg>
