@@ -11,8 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
-from typing import Optional, Sequence
+from collections.abc import Sequence
 
 from . import __version__
 from .config import RuntimeConfig, doctor, dumps
@@ -73,7 +72,7 @@ def _print_report(report: dict, as_json: bool) -> int:
     return 0 if report.get("ok") else 1
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
     cfg = RuntimeConfig.load()

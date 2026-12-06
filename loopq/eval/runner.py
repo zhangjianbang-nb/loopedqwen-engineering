@@ -12,15 +12,15 @@ import os
 import subprocess
 import sys
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence
 
 from ..config import RuntimeConfig, _git_sha, _package_version
 
 # task name -> (script relative to repo root, human description)
-TASKS: Dict[str, tuple[str, str]] = {
+TASKS: dict[str, tuple[str, str]] = {
     "gsm8k": ("scripts/eval_gsm8k.py", "GSM8K exact-match"),
     "mmlu": ("scripts/eval_mmlu.py", "MMLU-redux multiple choice"),
     "coding": ("scripts/eval_coding.py", "paired coding + invariant preservation"),
@@ -38,7 +38,7 @@ TASKS: Dict[str, tuple[str, str]] = {
 @dataclass
 class EvalRun:
     task: str
-    command: List[str]
+    command: list[str]
     returncode: int
     duration_s: float
     log_path: Path
@@ -49,14 +49,16 @@ class EvalRun:
         return self.returncode == 0
 
 
-def list_tasks() -> List[Dict[str, str]]:
+def list_tasks() -> list[dict[str, str]]:
     return [
         {"name": name, "script": script, "description": desc}
         for name, (script, desc) in sorted(TASKS.items())
     ]
 
 
-def _stream_process(command: Sequence[str], cwd: Path, env: Dict[str, str], log_path: Path) -> int:
+def _stream_process(
+    command: Sequence[str], cwd: Path, env: dict[str, str], log_path: Path
+) -> int:
     """Run a subprocess, teeing stdout/stderr to the console and a log file."""
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with log_path.open("w", encoding="utf-8") as log:
@@ -81,7 +83,7 @@ def run_task(
     task: str,
     args: Sequence[str] = (),
     *,
-    config: Optional[RuntimeConfig] = None,
+    config: RuntimeConfig | None = None,
     dry_run: bool = False,
 ) -> EvalRun:
     """Dispatch one evaluator with a stable output/metadata convention."""
@@ -93,7 +95,7 @@ def run_task(
     if not script_path.is_file():
         raise FileNotFoundError(script_path)
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     run_dir = cfg.out_dir / "evals" / task / stamp
     run_dir.mkdir(parents=True, exist_ok=True)
     log_path = run_dir / "run.log"

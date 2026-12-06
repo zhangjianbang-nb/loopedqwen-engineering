@@ -11,8 +11,9 @@ import json
 import math
 import random
 import re
+from collections.abc import Iterable, Iterator, Sequence
 from pathlib import Path
-from typing import Any, Dict, Iterable, Iterator, List, Optional, Sequence, Tuple
+from typing import Any
 
 # ---------------------------------------------------------------------------
 # Code extraction
@@ -27,7 +28,7 @@ def extract_code_block(
     *,
     accept: Sequence[str] = ("def ",),
     match: str = "startswith",
-) -> Optional[str]:
+) -> str | None:
     """Extract the last fenced Python block, else a plausible bare snippet.
 
     ``match`` controls the bare-snippet acceptance rule:
@@ -80,7 +81,7 @@ def extract_final_number(
     style: str = "direct",
     thinking: bool = False,
     capped: bool = False,
-) -> Optional[str]:
+) -> str | None:
     """Extract a GSM8K answer from a decoded completion."""
     _, close, answer = text.rpartition("</think>")
     if not close:
@@ -109,7 +110,7 @@ def gold_number(answer: str) -> str:
 LETTER_RE = re.compile(r"\b([ABCD])\b")
 
 
-def extract_choice(text: str, letters: str = "ABCD") -> Optional[str]:
+def extract_choice(text: str, letters: str = "ABCD") -> str | None:
     pattern = re.compile(rf"\b([{re.escape(letters)}])\b")
     match = pattern.search(text.upper())
     return match.group(1) if match else None
@@ -120,7 +121,7 @@ def extract_choice(text: str, letters: str = "ABCD") -> Optional[str]:
 # ---------------------------------------------------------------------------
 
 
-def parse_graph_answer(response: str) -> Optional[set[str]]:
+def parse_graph_answer(response: str) -> set[str] | None:
     line = response.rsplit("\n", 1)[-1]
     if "Final Answer:" not in line:
         return None
@@ -131,8 +132,8 @@ def parse_graph_answer(response: str) -> Optional[set[str]]:
 
 
 def score_graph_answer(
-    predicted: Optional[set[str]], gold: set[str]
-) -> Tuple[float, float, float]:
+    predicted: set[str] | None, gold: set[str]
+) -> tuple[float, float, float]:
     if predicted is None:
         return 0.0, 0.0, 0.0
     if not predicted and not gold:
@@ -170,10 +171,10 @@ def bootstrap_ci(
     n_boot: int = 1000,
     alpha: float = 0.05,
     seed: int = 0,
-) -> Tuple[float, float]:
+) -> tuple[float, float]:
     """Percentile bootstrap confidence interval for the mean."""
     if not values:
-        return (0.0, 0.0)
+        return 0.0, 0.0
     rng = random.Random(seed)
     means = []
     n = len(values)
@@ -182,7 +183,7 @@ def bootstrap_ci(
     means.sort()
     lo = means[max(0, int((alpha / 2) * n_boot) - 1)]
     hi = means[min(n_boot - 1, int((1 - alpha / 2) * n_boot))]
-    return (lo, hi)
+    return lo, hi
 
 
 # ---------------------------------------------------------------------------
@@ -190,15 +191,15 @@ def bootstrap_ci(
 # ---------------------------------------------------------------------------
 
 
-def read_jsonl(path: str | Path) -> Iterator[Dict[str, Any]]:
-    with Path(path).open("r", encoding="utf-8") as handle:
+def read_jsonl(path: str | Path) -> Iterator[dict[str, Any]]:
+    with Path(path).open(encoding="utf-8") as handle:
         for line in handle:
             line = line.strip()
             if line:
                 yield json.loads(line)
 
 
-def write_jsonl(path: str | Path, rows: Iterable[Dict[str, Any]]) -> int:
+def write_jsonl(path: str | Path, rows: Iterable[dict[str, Any]]) -> int:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     count = 0
@@ -209,16 +210,16 @@ def write_jsonl(path: str | Path, rows: Iterable[Dict[str, Any]]) -> int:
     return count
 
 
-def append_jsonl(path: str | Path, row: Dict[str, Any]) -> None:
+def append_jsonl(path: str | Path, row: dict[str, Any]) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def summarize(rows: Iterable[Dict[str, Any]], *, key: str = "ok") -> Dict[str, Any]:
+def summarize(rows: Iterable[dict[str, Any]], *, key: str = "ok") -> dict[str, Any]:
     """Aggregate per-item rows into a compact result payload."""
-    materialised: List[Dict[str, Any]] = [
+    materialised: list[dict[str, Any]] = [
         row for row in rows if not row.get("summary")
     ]
     values = [1.0 if row.get(key) else 0.0 for row in materialised]

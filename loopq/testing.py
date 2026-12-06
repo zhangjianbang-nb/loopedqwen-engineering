@@ -14,9 +14,8 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Dict, List, Optional
 
 from .config import RuntimeConfig, _git_sha, _package_version, require
 
@@ -108,7 +107,7 @@ SPECS: tuple[TestSpec, ...] = (
 )
 
 
-def _specs_for(suite: str) -> List[TestSpec]:
+def _specs_for(suite: str) -> list[TestSpec]:
     if suite == "all":
         return [s for s in SPECS if not s.quality and not s.model_required]
     return [s for s in SPECS if s.suite == suite]
@@ -125,7 +124,7 @@ def _cpu_wrapper(path: Path) -> str:
     )
 
 
-def _command(spec: TestSpec, root: Path) -> List[str]:
+def _command(spec: TestSpec, root: Path) -> list[str]:
     target = root / spec.path
     if spec.suite == "pytest":
         return [sys.executable, "-m", "pytest", str(target), "-q"]
@@ -134,7 +133,7 @@ def _command(spec: TestSpec, root: Path) -> List[str]:
     return [sys.executable, str(target)]
 
 
-def _missing(spec: TestSpec) -> List[str]:
+def _missing(spec: TestSpec) -> list[str]:
     missing = require(spec.needs)
     if spec.model_required:
         missing.append("model-checkpoint")
@@ -146,12 +145,12 @@ class TestResult:
     name: str
     status: str
     duration_s: float = 0.0
-    log_path: Optional[Path] = None
-    returncode: Optional[int] = None
+    log_path: Path | None = None
+    returncode: int | None = None
     reason: str = ""
 
-    def as_dict(self) -> Dict[str, object]:
-        payload: Dict[str, object] = {
+    def as_dict(self) -> dict[str, object]:
+        payload: dict[str, object] = {
             "name": self.name,
             "status": self.status,
             "duration_s": round(self.duration_s, 3),
@@ -168,16 +167,16 @@ class TestResult:
 def run_suite(
     suite: str = "all",
     *,
-    config: Optional[RuntimeConfig] = None,
+    config: RuntimeConfig | None = None,
     keep_going: bool = True,
     verbose: bool = True,
-) -> Dict[str, object]:
+) -> dict[str, object]:
     cfg = config or RuntimeConfig.load()
     specs = _specs_for(suite)
     if not specs:
         raise ValueError(f"unknown suite {suite!r}; choose core/mlx/torch/all/quality/pytest/model")
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     log_dir = cfg.out_dir / "tests" / stamp
     log_dir.mkdir(parents=True, exist_ok=True)
 
@@ -189,7 +188,7 @@ def run_suite(
     env.setdefault("LOOPQ_TEST_DEVICE", cfg.test_device)
     env.setdefault("LOOPQ_ROOT", str(cfg.root))
 
-    results: List[TestResult] = []
+    results: list[TestResult] = []
     started = time.perf_counter()
     for spec in specs:
         missing = _missing(spec)

@@ -5,17 +5,16 @@ broken argparse entry points) without loading model weights.
 """
 from __future__ import annotations
 
-import json
 import os
 import subprocess
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Sequence
 
 from .config import RuntimeConfig, require
 
-IMPORT_TARGETS: Dict[str, tuple[str, ...]] = {
+IMPORT_TARGETS: dict[str, tuple[str, ...]] = {
     "core": (
         "looped_qwen38",
         "looped_qwen38_flash",
@@ -50,7 +49,7 @@ class SmokeResult:
     output: str = ""
     reason: str = ""
 
-    def as_dict(self) -> Dict[str, str]:
+    def as_dict(self) -> dict[str, str]:
         payload = {"name": self.name, "status": self.status}
         if self.output:
             payload["output"] = self.output[-2000:]
@@ -59,7 +58,9 @@ class SmokeResult:
         return payload
 
 
-def _run(command: Sequence[str], cwd: Path, env: Dict[str, str], timeout: int = 60) -> tuple[int, str]:
+def _run(
+    command: Sequence[str], cwd: Path, env: dict[str, str], timeout: int = 60
+) -> tuple[int, str]:
     try:
         proc = subprocess.run(
             list(command),
@@ -77,11 +78,11 @@ def _run(command: Sequence[str], cwd: Path, env: Dict[str, str], timeout: int = 
 
 def run_smoke(
     *,
-    config: Optional[RuntimeConfig] = None,
+    config: RuntimeConfig | None = None,
     include_imports: bool = True,
     include_cli: bool = True,
     verbose: bool = True,
-) -> Dict[str, object]:
+) -> dict[str, object]:
     cfg = config or RuntimeConfig.load()
     env = dict(os.environ)
     if cfg.offline:
@@ -89,7 +90,7 @@ def run_smoke(
         env.setdefault("TRANSFORMERS_OFFLINE", "1")
     env.setdefault("LOOPQ_ROOT", str(cfg.root))
 
-    results: List[SmokeResult] = []
+    results: list[SmokeResult] = []
     if include_imports:
         for group, modules in IMPORT_TARGETS.items():
             missing = require(modules)

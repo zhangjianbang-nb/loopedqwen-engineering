@@ -13,9 +13,10 @@ import os
 import platform
 import subprocess
 import sys
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,7 +33,7 @@ def _env_bool(name: str, default: bool) -> bool:
     return raw.strip().lower() not in {"0", "false", "no", "off", ""}
 
 
-def _package_version(name: str) -> Optional[str]:
+def _package_version(name: str) -> str | None:
     try:
         return importlib.metadata.version(name)
     except importlib.metadata.PackageNotFoundError:
@@ -48,8 +49,8 @@ class RuntimeConfig:
     """
 
     root: Path
-    model: Optional[Path]
-    hf_bf16: Optional[Path]
+    model: Path | None
+    hf_bf16: Path | None
     out_dir: Path
     data_dir: Path
     offline: bool = True
@@ -93,9 +94,9 @@ class RuntimeConfig:
         self.out_dir.mkdir(parents=True, exist_ok=True)
         return self.out_dir
 
-    def issues(self) -> List[str]:
+    def issues(self) -> list[str]:
         """Non-fatal configuration warnings, suitable for ``loopq doctor``."""
-        problems: List[str] = []
+        problems: list[str] = []
         if self.model is None:
             problems.append(
                 "No model checkpoint configured. Set LOOPQ_MODEL/BASE_MODEL or "
@@ -107,7 +108,7 @@ class RuntimeConfig:
             problems.append(f"Project root does not look like loopedqwen: {self.root}")
         return problems
 
-    def as_dict(self) -> Dict[str, Any]:
+    def as_dict(self) -> dict[str, Any]:
         payload = asdict(self)
         payload["root"] = str(self.root)
         payload["model"] = str(self.model) if self.model else None
@@ -117,7 +118,7 @@ class RuntimeConfig:
         return payload
 
 
-def _git_sha(root: Path) -> Optional[str]:
+def _git_sha(root: Path) -> str | None:
     try:
         return subprocess.check_output(
             ["git", "rev-parse", "--short", "HEAD"],
@@ -130,7 +131,7 @@ def _git_sha(root: Path) -> Optional[str]:
         return None
 
 
-def doctor(config: Optional[RuntimeConfig] = None) -> Dict[str, Any]:
+def doctor(config: RuntimeConfig | None = None) -> dict[str, Any]:
     """Collect environment, dependency, and repository health information."""
     cfg = config or RuntimeConfig.load()
     packages = {
@@ -149,7 +150,7 @@ def doctor(config: Optional[RuntimeConfig] = None) -> Dict[str, Any]:
     }
 
 
-def require(modules: Iterable[str]) -> List[str]:
+def require(modules: Iterable[str]) -> list[str]:
     """Return the subset of ``modules`` that cannot be imported."""
     import importlib.util
 
@@ -163,5 +164,5 @@ def require(modules: Iterable[str]) -> List[str]:
     return missing
 
 
-def dumps(payload: Dict[str, Any]) -> str:
+def dumps(payload: dict[str, Any]) -> str:
     return json.dumps(payload, indent=2, sort_keys=True)

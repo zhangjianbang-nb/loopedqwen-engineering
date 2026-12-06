@@ -1,6 +1,8 @@
 """Unit tests for the engineering layer (no MLX/Torch required)."""
 from __future__ import annotations
 
+# ruff: noqa: E402
+
 import json
 import os
 import sys
@@ -11,10 +13,10 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from loopq.cli import main as cli_main
 from loopq.config import PROJECT_ROOT, RuntimeConfig
 from loopq.eval import common
 from loopq.eval.runner import list_tasks, run_task
-from loopq.cli import main as cli_main
 
 
 class ConfigTests(unittest.TestCase):
