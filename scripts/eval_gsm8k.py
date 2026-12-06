@@ -20,10 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import mlx.core as mx
 import pyarrow.parquet as pq
+from loopq.eval.common import canonical_number, extract_final_number, gold_number
 
-NUMBER = r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
-NUM_RE = re.compile(NUMBER)
-COT_ANSWER = re.compile(rf"^[ \t]*####[ \t]+({NUMBER})[ \t]*$", re.MULTILINE)
 DIRECT = (
     "Solve the math word problem. Reply with only the final number.\n\n"
     "Problem: {q}\nAnswer:"
@@ -33,35 +31,9 @@ COT = (
     "answer as: #### <number>\n\nProblem: {q}\nAnswer:"
 )
 
-
-def _canonical_number(text: str) -> str:
-    whole, _, fraction = text.replace(",", "").lstrip("+-").partition(".")
-    whole = whole.lstrip("0") or "0"
-    fraction = fraction.rstrip("0")
-    if fraction:
-        whole += "." + fraction
-    return "-" + whole if text.startswith("-") and whole != "0" else whole
-
-
-def final_number(text: str, *, style: str, thinking: bool, capped: bool) -> str | None:
-    _, close, answer = text.rpartition("</think>")
-    if not close:
-        if thinking or "<think>" in text:
-            return None
-        answer = text
-    if "<think>" in answer:
-        return None
-    if capped and not answer.endswith("\n"):
-        answer = answer.rpartition("\n")[0]
-    if style == "direct":
-        match = NUM_RE.fullmatch(answer.strip())
-        return _canonical_number(match.group()) if match else None
-    matches = COT_ANSWER.findall(answer)
-    return _canonical_number(matches[-1]) if matches else None
-
-
-def gold_number(ans: str) -> str:
-    return _canonical_number(ans.split("####")[-1].strip())
+# Historical private aliases kept for external scripts/notebooks.
+_canonical_number = canonical_number
+final_number = extract_final_number
 
 
 def main():

@@ -41,6 +41,7 @@ import argparse
 import ast
 import hashlib
 import json
+import logging
 import os
 import random
 import re
@@ -53,6 +54,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 import pyarrow.parquet as pq
+
+LOGGER = logging.getLogger(__name__)
 
 MEROMORPHIC_REPO = "meromorphic/Qwen3.8-27B-Distillation-40K"
 UKISAI_REPO = "ukisai/Qwen3.8-27B-multi-turn-agent-sft"
@@ -165,8 +168,8 @@ class BenchmarkDedup:
                 for k in ("question", "problem", "prompt", "Question", "Problem"):
                     if isinstance(row.get(k), str):
                         self._add_prompt(row[k])
-        except Exception:
-            pass
+        except Exception as exc:
+            LOGGER.warning("skipping unreadable benchmark parquet %s: %s", p, exc)
 
     def is_contaminated(self, prompt: str) -> bool:
         ns = _norm_text(prompt)

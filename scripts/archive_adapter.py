@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import platform
 import shutil
 import subprocess
@@ -30,6 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+LOGGER = logging.getLogger(__name__)
 
 
 def sha256_file(path: Path) -> str:
@@ -46,7 +48,8 @@ def git_capture(*args: str) -> str:
             ["git", *args], cwd=ROOT, stderr=subprocess.DEVNULL
         )
         return out.decode("utf-8", errors="replace").strip()
-    except Exception:
+    except Exception as exc:
+        LOGGER.debug("git %s unavailable: %s", " ".join(args), exc)
         return "unknown"
 
 

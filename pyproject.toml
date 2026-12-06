@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopedqwen"
+version = "3.1.2"
+description = "Engineering entry points, shared evaluation, and deterministic tests for Looped Qwen3.8"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Looped Qwen contributors" }]
+keywords = ["mlx", "vllm", "qwen", "recurrent-depth", "evaluation"]
+classifiers = [
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: MacOS :: MacOS X",
+  "Operating System :: POSIX :: Linux",
+]
+# The core engineering package is dependency-free.  Model/runtime deps remain
+# optional so `loopq doctor`, `loopq config`, and `loopq test --suite core`
+# work on a bare Python installation.
+dependencies = []
+
+[project.optional-dependencies]
+mlx = [
+  "mlx>=0.32.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "mlx-lm>=0.31.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "numpy>=1.26.0",
+]
+torch = [
+  "torch>=2.5.0",
+  "safetensors>=0.4.0",
+  "numpy>=1.26.0",
+]
+eval = [
+  "pyarrow>=15.0.0",
+  "huggingface_hub>=0.24.0",
+  "transformers>=4.45.0",
+]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+loopq = "loopq.cli:main"
+
+[tool.setuptools]
+packages = ["loopq", "loopq.eval"]
+# Keep the historical top-level modules importable after an editable install.
+py-modules = [
+  "looped_qwen38",
+  "looped_qwen38_flash",
+  "qwen4_exp_mlx",
+  "speculative",
+  "train_loop",
+  "train_drafter",
+  "looped_head_optim",
+  "qwen4_chat_utils",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not quality and not model'"
+markers = [
+  "quality: environment-sensitive numerical quality gate (not part of unit CI)",
+  "model: requires a local model checkpoint",
+  "gpu: requires a GPU/Metal device",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["loopq", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]

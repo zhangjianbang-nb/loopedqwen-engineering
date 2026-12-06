@@ -19,6 +19,18 @@
 
 ---
 
+## Engineering & CI
+
+The research code is packaged under `loopq/` with a unified CLI, shared evaluation helpers, a deterministic CPU test runner, and GitHub Actions. See [`docs/ENGINEERING.md`](docs/ENGINEERING.md) for the baseline, static audit, verification results, and known limitations.
+
+```bash
+python -m loopq.cli doctor --json
+python -m loopq.cli test --suite all
+python -m loopq.cli smoke
+```
+
+---
+
 ## Start Here — For Everyday AI Users (No Coding Needed)
 
 ### 1. Run on an Apple Silicon Mac (`24 GB+` RAM)

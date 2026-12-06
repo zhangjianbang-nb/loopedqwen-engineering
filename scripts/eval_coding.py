@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 import time
 from dataclasses import replace
@@ -24,23 +23,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import mlx.core as mx
 from data.coding_tasks import build_coding_split, run_code_tests
 from looped_qwen38 import LoopConfig, LoopedQwen38
+from loopq.eval.common import extract_code_block
 from speculative import attach_mtp, mtp_speculative_generate, resolve_mtp_file
-
-CODE_BLOCK_RE = re.compile(r"```(?:python)?\s*\n(.*?)```", re.DOTALL)
 
 
 def extract_candidate_code(text: str, thinking: bool) -> str | None:
-    if "</think>" in text:
-        _, _, body = text.rpartition("</think>")
-    elif thinking or "<think>" in text:
-        return None
-    else:
-        body = text
-    blocks = CODE_BLOCK_RE.findall(body)
-    if blocks:
-        return blocks[-1].strip()
-    stripped = body.strip()
-    return stripped if stripped.startswith("def ") else None
+    """Backward-compatible wrapper around the shared extractor."""
+    return extract_code_block(text, thinking, accept=("def ",), match="startswith")
 
 
 def decode_standard(model, tokens: mx.array, T: int, max_tokens: int, eos_ids: set[int]):

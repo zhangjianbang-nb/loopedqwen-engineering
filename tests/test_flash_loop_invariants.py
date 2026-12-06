@@ -656,10 +656,13 @@ def test_gate_f2b_autograd_stem_equivalence_zero_dead_params_and_pytorch_parity(
     r_taps = {**cap_s, **coda_cap_s}
     mx.eval(anc_s, s0_s, r_idx, r_lp, r_stop, *r_taps.values())
 
-    (loss_sup_f, (_, kl_sf, mtp_sf, _)), _ = f_vg(
+    # ``build_flash_step_loss`` returns six auxiliary terms
+    # (ce_terms, kl, mtp, dflash, margin, progress); the test only asserts on
+    # KL/MTP/DFlash but must unpack the full contract.
+    (loss_sup_f, (_, kl_sf, mtp_sf, _, _, _)), _ = f_vg(
         tokens, anc_s, s0_s, cap_s, 7, [0.0, 0.35, 0.65], False, True, r_idx, r_lp, None, r_stop
     )
-    (loss_ret_f, (_, kl_rf, _, df_rf)), _ = f_vg(
+    (loss_ret_f, (_, kl_rf, _, df_rf, _, _)), _ = f_vg(
         tokens, anc_s, s0_s, cap_s, 0, [0.0, 0.35, 0.65], True, True, r_idx, r_lp, r_taps, r_stop
     )
     mx.eval(loss_sup_f, kl_sf, mtp_sf, loss_ret_f, kl_rf, df_rf)

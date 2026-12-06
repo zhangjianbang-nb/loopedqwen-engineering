@@ -273,6 +273,34 @@ def install_chunked_gated_delta_training(chunk_size: int = 64) -> None:
     q35.gated_delta_update = _chunked_gated_delta_update
 
 
+def reset_runtime_state(*, restore_patches: bool = True) -> None:
+    """Clear module-level caches and optionally undo ``install_chunked_*``.
+
+    The training patch is process-global.  Tests and multi-experiment drivers
+    should call this between runs so a chunked-scan patch or cached scan
+    closure cannot leak into a later configuration.
+    """
+    global _ORIG_GATED_DELTA_OPS, _ORIG_GATED_DELTA_UPDATE
+    _DELTA_SCAN_CACHE.clear()
+    if restore_patches and _ORIG_GATED_DELTA_OPS is not None:
+        import mlx_lm.models.gated_delta as gd
+        import mlx_lm.models.qwen3_5 as q35
+
+        gd.gated_delta_ops = _ORIG_GATED_DELTA_OPS
+        gd.gated_delta_update = _ORIG_GATED_DELTA_UPDATE
+        q35.gated_delta_update = _ORIG_GATED_DELTA_UPDATE
+    _ORIG_GATED_DELTA_OPS = None
+    _ORIG_GATED_DELTA_UPDATE = None
+
+
+def runtime_state() -> Dict[str, Any]:
+    """Introspect the process-global patch/cache state (for tests and doctor)."""
+    return {
+        "delta_scan_cache_entries": len(_DELTA_SCAN_CACHE),
+        "chunked_patch_installed": _ORIG_GATED_DELTA_OPS is not None,
+    }
+
+
 @dataclass
 class LoopConfig:
     core_start: int = 24

@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import json
 import random
-import re
 import sys
 from contextlib import closing
 from hashlib import file_digest
@@ -20,6 +19,8 @@ from statistics import mean
 from time import perf_counter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from loopq.eval.common import parse_graph_answer, score_graph_answer
 
 REVISION = "be6cc6ecf9b4d495b07d1ff53d2a16598e90fed7"
 DATASET_SHA256 = "54036036c91d8e04bb2a5fcd9e36f8e2a852cacece5dfc2b1ee40e3a6182b516"
@@ -32,26 +33,9 @@ SHOW_WORK = (
 ANSWER_ONLY = "Return only the final answer line. Do not write out your reasoning."
 
 
-def parse_answer(response: str) -> set[str] | None:
-    line = response.rsplit("\n", 1)[-1]
-    if "Final Answer:" not in line:
-        return None
-    match = re.search(r"\[.*\]", line)
-    if not match:
-        return None
-    return {part.strip() for part in match[0][1:-1].split(",") if part.strip()}
-
-
-def score_answer(predicted: set[str] | None, gold: set[str]) -> tuple[float, float, float]:
-    if predicted is None:
-        return 0.0, 0.0, 0.0
-    if not predicted and not gold:
-        return 1.0, 1.0, 1.0
-    overlap = len(predicted & gold)
-    precision = overlap / len(predicted) if predicted else 0.0
-    recall = overlap / len(gold) if gold else 0.0
-    f1 = 2 * precision * recall / (precision + recall) if overlap else 0.0
-    return precision, recall, f1
+# Backward-compatible aliases for downstream scripts/notebooks.
+parse_answer = parse_graph_answer
+score_answer = score_graph_answer
 
 
 def main() -> None:

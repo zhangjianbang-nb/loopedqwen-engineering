@@ -26,8 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import pyarrow.parquet as pq
-
-CODE_BLOCK_RE = re.compile(r"```(?:python)?\s*\n(.*?)```", re.DOTALL)
+from loopq.eval.common import extract_code_block
 
 LCB_IMPORTS = (
     "from typing import *\n"
@@ -40,17 +39,13 @@ LCB_IMPORTS = (
 
 
 def extract_code(text: str, thinking: bool) -> Optional[str]:
-    if "</think>" in text:
-        _, _, body = text.rpartition("</think>")
-    elif thinking or "<think>" in text:
-        return None
-    else:
-        body = text
-    blocks = CODE_BLOCK_RE.findall(body)
-    if blocks:
-        return blocks[-1].strip()
-    stripped = body.strip()
-    return stripped if ("def " in stripped or "class Solution" in stripped or "import " in stripped or "input(" in stripped) else None
+    """Backward-compatible wrapper around the shared extractor."""
+    return extract_code_block(
+        text,
+        thinking,
+        accept=("def ", "class Solution", "import ", "input("),
+        match="contains",
+    )
 
 
 def grade_humaneval_plus(item: dict, code: Optional[str], timeout_s: float = 8.0) -> bool:

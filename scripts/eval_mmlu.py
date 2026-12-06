@@ -10,7 +10,6 @@ import argparse
 import glob
 import json
 import os
-import re
 import sys
 import time
 from pathlib import Path
@@ -19,8 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import mlx.core as mx
 import pyarrow.ipc as ipc
-
-LETTER_RE = re.compile(r"\b([ABCD])\b")
+from loopq.eval.common import extract_choice
 PROMPT = (
     "Answer the multiple-choice question. Reply with only the letter "
     "(A, B, C, or D).\n\nQuestion: {q}\n{opts}\nAnswer:"
@@ -117,8 +115,7 @@ def main():
                 logits = model(nxt, cache=cache, **kw)
                 cur = logits[:, -1:]
             text = tok.decode(out_ids)
-            m = LETTER_RE.search(text.upper())
-            pred = m.group(1) if m else None
+            pred = extract_choice(text)
             gold = "ABCD"[it["answer"]]
             ok = pred == gold
             n_ok += int(ok)
