@@ -114,14 +114,13 @@ def _specs_for(suite: str) -> list[TestSpec]:
 
 
 def _cpu_wrapper(path: Path) -> str:
-    return (
-        "import runpy, sys\n"
-        "import mlx.core as mx\n"
-        "mx.set_default_device(mx.cpu)\n"
-        "path = sys.argv[1]\n"
-        "sys.argv = [path]\n"
-        "runpy.run_path(path, run_name='__main__')\n"
-    )
+    return """import runpy, sys
+import mlx.core as mx
+mx.set_default_device(mx.cpu)
+path = sys.argv[1]
+sys.argv = [path]
+runpy.run_path(path, run_name='__main__')
+"""
 
 
 def _command(spec: TestSpec, root: Path) -> list[str]:

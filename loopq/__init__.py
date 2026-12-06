@@ -6,6 +6,7 @@ top-level modules and ``scripts/``; ``loopq`` provides configuration, shared
 evaluation primitives, test orchestration, and a unified CLI.
 """
 
-from .config import RuntimeConfig, doctor  # noqa: F401
+from .config import RuntimeConfig, doctor
 
+__all__ = ["RuntimeConfig", "doctor"]
 __version__ = "3.1.2"

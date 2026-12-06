@@ -13,10 +13,10 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from loopq.cli import main as cli_main
-from loopq.config import PROJECT_ROOT, RuntimeConfig
-from loopq.eval import common
-from loopq.eval.runner import list_tasks, run_task
+from loopq.cli import main as cli_main  # noqa: E402
+from loopq.config import PROJECT_ROOT, RuntimeConfig  # noqa: E402
+from loopq.eval import common  # noqa: E402
+from loopq.eval.runner import list_tasks, run_task  # noqa: E402
 
 
 class ConfigTests(unittest.TestCase):

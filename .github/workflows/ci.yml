@@ -28,7 +28,7 @@ jobs:
       - name: Engineering unit tests
         run: python -m loopq.cli test --suite core --json
       - name: Lint
-        run: python -m ruff check loopq tests/test_engineering.py
+        run: python -m ruff check loopq tests/test_engineering.py --output-format=github
 
   mlx-offline:
     name: MLX offline (CPU-pinned)
